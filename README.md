@@ -69,6 +69,15 @@ For production deployments, use Gunicorn:
 gunicorn -w 4 -b 0.0.0.0:5000 app:app
 ```
 
+
+| Part              | Meaning                                              |
+| ----------------- | ---------------------------------------------------- |
+| `gunicorn`        | Start the Gunicorn WSGI server                       |
+| `-w 4`            | Run **4 worker processes**                           |
+| `-b 0.0.0.0:5000` | Bind/listen on IP `0.0.0.0` port `5000`              |
+| `app:app`         | Import `app.py` and use the Flask object named `app` |
+
+
 ## Running Tests
 
 This project includes basic tests.
