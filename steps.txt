@@ -15,3 +15,10 @@ sudo /opt/octopus/tentacle/Tentacle register-with --instance "dev1" --server "ht
 sudo /opt/octopus/tentacle/Tentacle service --install --start --instance "dev1"
 
 
+***************************************
+To install octopus extension in azure devops 
+- https://marketplace.visualstudio.com/items?itemName=octopusdeploy.octopus-deploy-build-release-tasks
+- get it for free and select org in devops
+
+all extentsion for devops can found on https://marketplace.visualstudio.com/azuredevops
+

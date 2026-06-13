@@ -23,3 +23,25 @@ stages:
           tags: |
             latest
             $(Build.BuildId)
+- stage: CD
+  jobs: 
+    - job: OctopusSetup
+      displayName: 'Setup octopus release and deploy'
+      steps:  
+        - task: OctopusCreateRelease@7
+          displayName: 'Create octopus release'
+          inputs:
+            OctoConnectedServiceName: 'OctopusConnection'
+            Space: 'Default'
+            Project: 'server-info-dashboard'
+            Channel: 'Default'
+            ReleaseNumber: '$(Build.BuildId)'
+
+        - task: OctopusDeployRelease@7
+          displayName: 'Deploy octopus release'
+          inputs:
+            OctoConnectedServiceName: 'OctopusConnection'
+            Space: 'Default'
+            Project: 'server-info-dashboard'
+            ReleaseNumber: '$(Build.BuildId)'
+            Environments: 'Development'
