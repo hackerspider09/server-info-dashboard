@@ -10,14 +10,16 @@ stages:
   - job: DockerImage
     displayName: 'Docker Image build and push'
     steps:
-
-    - task: Docker@2
-      displayName: Build and Push
-      inputs:
-        containerRegistry: 'DockerHubConnection'
-        repository: 'hackerspider09/server-info-dashboard'
-        command: 'buildAndPush'
-        Dockerfile: '$(Build.SourcesDirectory)/Dockerfile'
-        tags: |
-          latest 
-          $(Build.BuildId)
+      - bash: |
+        echo "Build ID: '$(Build.BuildId)'"
+        
+      - task: Docker@2
+        displayName: Build and Push
+        inputs:
+          containerRegistry: 'DockerHubConnection'
+          repository: 'hackerspider09/server-info-dashboard'
+          command: 'buildAndPush'
+          Dockerfile: '$(Build.SourcesDirectory)/Dockerfile'
+          tags: |
+            latest
+            $(Build.BuildId)
