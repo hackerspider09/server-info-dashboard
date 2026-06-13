@@ -1,0 +1,17 @@
+- create ec2 install tentacle start service
+  - it needs api key from use may create service account
+  - needs server url orgname.octopus.app
+- create processes
+- create release and deploy  
+
+
+https://octopus.com/docs/infrastructure/deployment-targets/tentacle/linux
+
+The following configuration commands will be run to configure Tentacle:
+sudo /opt/octopus/tentacle/Tentacle create-instance --instance "dev1" --config "/etc/octopus/dev1/tentacle-dev1.config"
+sudo /opt/octopus/tentacle/Tentacle new-certificate --instance "dev1" --if-blank
+sudo /opt/octopus/tentacle/Tentacle configure --instance "dev1" --app "/home/Octopus/Applications" --noListen "True" --reset-trust
+sudo /opt/octopus/tentacle/Tentacle register-with --instance "dev1" --server "https://bamboolab.octopus.app" --name "dev1-tentacle" --comms-style "TentacleActive" --server-comms-port "10943" --apiKey "API-XXXXXXXXXXXXXXXXXXXXXXXXXX" --space "Default" --environment "development" --environment "staging"  --role "deployment-target" 
+sudo /opt/octopus/tentacle/Tentacle service --install --start --instance "dev1"
+
+

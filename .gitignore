@@ -20,3 +20,8 @@ __pycache__/
 # IDEs
 .vscode/
 .idea/
+
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+**/terraform.tfvars
