@@ -5,28 +5,19 @@ trigger:
 pool: Default
 
 stages:
-- stage: stage1
+- stage: CI
   jobs:
-  - job: stage1Job1
+  - job: DockerImage
+    displayName: Docker Image build and push
     steps:
-    - bash: pwd
-    - bash: echo "Stage1Job1step1"
-      displayName: "Stage1Job1step1" 
-    - bash: echo "Stage1Job1step2"
-      displayName: "Stage1Job1step2" 
-  - job: stage1Job2
-    steps:
-    - bash: echo "Stage1Job2step1"
-      displayName: "Stage1Job2step1" 
-    - bash: echo "Stage1Job2step2"
-      displayName: "Stage1Job2step2" 
 
-- stage: stage2
-  jobs:
-  - job: stage2Job1
-    steps:
-    - bash: pwd
-    - bash: echo "Stage2Job1step1"
-      displayName: "Stage2Job1step1" 
-    - bash: echo "Stage2Job1step2"
-      displayName: "Stage2Job1step2" 
+    - task: Docker@2
+      displayName: Build and Push
+      inputs:
+        containerRegistry: '$(DockerHubConnection)'
+        repository: 'hackerspider09/server-info-dashboard'
+        command: 'buildAndPush'
+        Dockerfile: '$(Build.SourcesDirectory)/Dockerfile'
+        tags:
+          - 'latest'
+          - '$(Build.BuildId)'
