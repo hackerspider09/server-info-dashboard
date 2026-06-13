@@ -1,7 +1,8 @@
 trigger:
 - main
 
-pool: linux-server
+# pool: linux-server # agent pool
+pool: Default
 
 stages:
 - stage: stage1
