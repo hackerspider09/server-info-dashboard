@@ -1,0 +1,29 @@
+trigger:
+- main
+
+pool: linux-server
+
+stages:
+- stage: stage1
+  jobs:
+  - job: stage1Job1
+    steps:
+    - bash: echo "Stage1Job1step1"
+      displayName: "Stage1Job1step1" 
+    - bash: echo "Stage1Job1step2"
+      displayName: "Stage1Job1step2" 
+  - job: stage1Job2
+    steps:
+    - bash: echo "Stage1Job2step1"
+      displayName: "Stage1Job2step1" 
+    - bash: echo "Stage1Job2step2"
+      displayName: "Stage1Job2step2" 
+
+- stage: stage2
+  jobs:
+  - job: stage2Job1
+    steps:
+    - bash: echo "Stage2Job1step1"
+      displayName: "Stage2Job1step1" 
+    - bash: echo "Stage2Job1step2"
+      displayName: "Stage2Job1step2" 
