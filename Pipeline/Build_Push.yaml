@@ -8,7 +8,7 @@ stages:
 - stage: CI
   jobs:
   - job: DockerImage
-    displayName: Docker Image build and push
+    displayName: 'Docker Image build and push'
     steps:
 
     - task: Docker@2
