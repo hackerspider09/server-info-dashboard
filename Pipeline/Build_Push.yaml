@@ -18,6 +18,4 @@ stages:
         repository: 'hackerspider09/server-info-dashboard'
         command: 'buildAndPush'
         Dockerfile: '$(Build.SourcesDirectory)/Dockerfile'
-        tags:
-          - 'latest'
-          - '$(Build.BuildId)'
+        tags: latest, $(Build.BuildId)
