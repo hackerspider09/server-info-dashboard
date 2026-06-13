@@ -9,6 +9,7 @@ stages:
   jobs:
   - job: stage1Job1
     steps:
+    - bash: pwd
     - bash: echo "Stage1Job1step1"
       displayName: "Stage1Job1step1" 
     - bash: echo "Stage1Job1step2"
@@ -24,6 +25,7 @@ stages:
   jobs:
   - job: stage2Job1
     steps:
+    - bash: pwd
     - bash: echo "Stage2Job1step1"
       displayName: "Stage2Job1step1" 
     - bash: echo "Stage2Job1step2"
