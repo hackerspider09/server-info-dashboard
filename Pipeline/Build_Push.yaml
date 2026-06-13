@@ -37,11 +37,11 @@ stages:
             Channel: 'Default'
             ReleaseNumber: '$(Build.BuildId)'
 
-        - task: OctopusDeployRelease@7
-          displayName: 'Deploy octopus release'
-          inputs:
-            OctoConnectedServiceName: 'OctopusConnection'
-            Space: 'Default'
-            Project: 'server-info-dashboard'
-            ReleaseNumber: '$(Build.BuildId)'
-            Environments: 'Development'
+        # - task: OctopusDeployRelease@7
+        #   displayName: 'Deploy octopus release'
+        #   inputs:
+        #     OctoConnectedServiceName: 'OctopusConnection'
+        #     Space: 'Default'
+        #     Project: 'server-info-dashboard'
+        #     ReleaseNumber: '$(Build.BuildId)'
+        #     Environments: 'Development'
