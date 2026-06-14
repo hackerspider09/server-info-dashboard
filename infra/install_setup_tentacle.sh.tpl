@@ -30,5 +30,5 @@ sudo /opt/octopus/tentacle/Tentacle new-certificate --instance "$instanceName" -
 sudo /opt/octopus/tentacle/Tentacle configure --instance "$instanceName" --app "/home/Octopus/Applications" --noListen "True" --reset-trust
 sudo /opt/octopus/tentacle/Tentacle register-with --instance "$instanceName" --server "$octopusCloudServer" \
   --name "$targetName" --comms-style "TentacleActive" --server-comms-port "10943" \
-  --apiKey "$apiKey" --space "$space_name" --environment "$environment" --role "$role"
+  --apiKey "$apiKey" --space "$space_name" --environment "$environment" --role "$role" --force
 sudo /opt/octopus/tentacle/Tentacle service --instance "$instanceName" --install --start 
