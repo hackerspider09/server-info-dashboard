@@ -45,3 +45,12 @@ variable "octo_space" {
 variable "octo_target_tag" {
   type = string
 }
+
+variable "agent_detail" {
+  type = map(string)
+}
+
+variable "az_token" {
+  type = string
+  sensitive = true
+}

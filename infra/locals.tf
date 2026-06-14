@@ -13,4 +13,10 @@ locals {
   instance_map = {
     for i in local.final_instances : i.key => i
   }
+
+  agent_map = {
+    for i in range(var.agent_detail.count): "agent-${i+1}" => {
+      instance_type = var.agent_detail.instance_type 
+    }
+  }
 }

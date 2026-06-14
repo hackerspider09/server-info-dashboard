@@ -1,0 +1,45 @@
+trigger: none
+
+pool: Default
+
+stages:
+- stage: Stage1
+  displayName: "Stage 1"
+
+  jobs:
+
+  - job: Job1
+    displayName: "Job 1"
+
+    steps:
+
+    - script: echo "Stage1 - Job1 - Step1"
+      displayName: "Step 1"
+
+    - script: echo "Stage1 - Job1 - Step2"
+      displayName: "Step 2"
+
+  - job: Job2
+    displayName: "Job 2"
+
+    steps:
+
+    - script: echo "Stage1 - Job2 - Step1"
+      displayName: "Step 1"
+
+    - script: echo "Stage1 - Job2 - Step2"
+      displayName: "Step 2"
+
+- stage: Stage2
+  displayName: "Stage 2"
+  dependsOn: Stage1
+
+  jobs:
+
+  - job: Job3
+    displayName: "Job 3"
+
+    steps:
+
+    - script: echo "Stage2 - Job3 - Step1"
+      displayName: "Step 1"

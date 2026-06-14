@@ -19,6 +19,10 @@ echo \
   sudo tee /etc/apt/sources.list.d/octopus.list > /dev/null && \
 sudo apt update && sudo apt install -y tentacle
 
+# install docker
+sudo apt install -y docker.io 
+sudo usermod -aG docker ubuntu
+
 # setup tentacle
 
 sudo /opt/octopus/tentacle/Tentacle create-instance --instance "$instanceName" --config "/etc/octopus/Tentacle/tentacle.config"
