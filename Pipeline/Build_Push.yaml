@@ -46,7 +46,7 @@ stages:
             OctoConnectedServiceName: 'OctopusConnection'
             Space: 'Default'
             Project: 'server-info-dashboard'
-            Channel: '$(OctopusChannel)'
+            Channel: '${{ parameters.octopusChannel }}'
             ReleaseNumber: '$(Build.BuildId)'
 
         - task: OctopusDeployRelease@7
