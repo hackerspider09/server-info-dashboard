@@ -6,6 +6,16 @@ trigger:
 # pool: linux-server # agent pool
 pool: Default
 
+parameters:
+- name: octopusChannel
+  displayName: Octopus Channel
+  type: string
+  default: Default
+  values:
+  - Default
+  - hotfix-release
+
+
 stages:
 - stage: CI
   jobs:
@@ -36,7 +46,7 @@ stages:
             OctoConnectedServiceName: 'OctopusConnection'
             Space: 'Default'
             Project: 'server-info-dashboard'
-            Channel: 'Default'
+            Channel: '$(OctopusChannel)'
             ReleaseNumber: '$(Build.BuildId)'
 
         - task: OctopusDeployRelease@7
