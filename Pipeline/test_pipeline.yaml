@@ -1,3 +1,4 @@
+name: "Test pipeline"
 trigger: none
 
 pool: Default

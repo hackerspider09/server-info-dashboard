@@ -24,6 +24,10 @@ sudo apt install -y docker.io
 sudo usermod -aG docker ubuntu
 
 # setup tentacle
+# deregister tentacle it may exists
+sudo /opt/octopus/tentacle/Tentacle deregister-from \
+  --instance "$instanceName" \
+  --server "$octopusCloudServer" || true
 
 sudo /opt/octopus/tentacle/Tentacle create-instance --instance "$instanceName" --config "/etc/octopus/Tentacle/tentacle.config"
 sudo /opt/octopus/tentacle/Tentacle new-certificate --instance "$instanceName" --if-blank

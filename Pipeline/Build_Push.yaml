@@ -1,3 +1,5 @@
+name: "Server Info Dashboard CICD"
+
 trigger:
 - main
 
