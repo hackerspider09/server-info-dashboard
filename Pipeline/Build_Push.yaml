@@ -1,4 +1,4 @@
-name: "Server Info Dashboard CICD ID:$(Build.BuildId)"
+name: "Server Info Dashboard CICD"
 
 trigger:
 - main
