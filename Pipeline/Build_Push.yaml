@@ -13,7 +13,7 @@ parameters:
   default: Default
   values:
   - Default
-  - hotfix-release
+  - "Hotfix release"
 
 
 stages:
